@@ -1,0 +1,161 @@
+{
+  "${modID}:RelicID": {
+    "NAME": "Good Relic",
+    "FLAVOR": "Flavor text displayed in detailed relic view.",
+    "DESCRIPTIONS": [
+      "Gain [E] at the start of your turn. [E] is an energy icon."
+    ]
+  },
+  "FaceOfCleric": {
+    "NAME": "Face Of Cleric",
+    "FLAVOR": "Everyone loves Cleric.",
+    "DESCRIPTIONS": [
+      "When entering a rest site, raise your Max HP by #b1."
+    ]
+  },
+  "Red Skull": {
+    "NAME": "Red Skull",
+    "FLAVOR": "A small skull covered in ornamental paint.",
+    "DESCRIPTIONS": [
+      "While your HP is at or below #b30%, you have #b",
+      " additional #yStrength."
+    ]
+  },
+  "Shuriken": {
+    "NAME": "Shuriken",
+    "FLAVOR": "Lightweight throwing weapons. Recommend going for the eyes.",
+    "DESCRIPTIONS": [
+      "Every time you play #b",
+      " #yAttacks costing [E] or more in a single turn, gain #b",
+      " #yStrength."
+    ]
+  },
+  "Kunai": {
+    "NAME": "Kunai",
+    "FLAVOR": "A blade favored by assassins for its lethality at range.",
+    "DESCRIPTIONS": [
+      "Every time you play #b",
+      " #yAttacks costing [E] or more in a single turn, gain #b",
+      " #yDexterity."
+    ]
+  },
+  "Ornamental Fan": {
+    "NAME": "Ornamental Fan",
+    "FLAVOR": "The fan seems to extend and harden as blood is spilled.",
+    "DESCRIPTIONS": [
+      "Every time you play #b3 #yAttacks costing [E] or more in a single turn, gain #b",
+      " #yBlock."
+    ]
+  },
+  "Du-Vu Doll": {
+    "NAME": "Du-Vu Doll",
+    "FLAVOR": "A doll devised to gain strength from malicious energy.",
+    "DESCRIPTIONS": [
+      "For every #b3 #rCurses in your deck, start each combat with #b",
+      " #yStrength.",
+      " You have no #rCurses.",
+      " You have #b",
+      " #rCurses."
+    ]
+  },
+  "Girya": {
+    "NAME": "Girya",
+    "FLAVOR": "This Girya is unfathomably heavy. You could train with this to get significantly stronger.",
+    "DESCRIPTIONS": [
+      "After you #Lift #b3 times at Rest Sites, gain #b1 strength."
+    ]
+  },
+  "Philosopher's Stone": {
+    "NAME": "Philosopher's Stone",
+    "FLAVOR": "Raw energy emanates from the stone, empowering all nearby.",
+    "DESCRIPTIONS": [
+      "Gain [E] [E] at the start of your turn. ALL enemies start combat with #b",
+      " #yStrength."
+    ]
+  },
+  "InkBottle": {
+    "NAME": "Ink Bottle",
+    "FLAVOR": "Once exhausted, appears to refill itself in a different color.",
+    "DESCRIPTIONS": [
+      "Whenever you play #b5 cards, draw #b1 card."
+    ]
+  },
+  "Odd Mushroom": {
+    "NAME": "Odd Mushroom",
+    "FLAVOR": "\"After consuming trichella parastius I felt larger and less... susceptible.\" - Ranwid ",
+    "DESCRIPTIONS": [
+      "You can no longer become #yVulnerable."
+    ]
+  },
+  "Old Coin": {
+    "NAME": "Old Coin",
+    "FLAVOR": "Unique coins are highly valued by merchants for their historical value and rare metallic composition.",
+    "DESCRIPTIONS": [
+      "Upon pickup, gain #b40 #yGold."
+    ]
+  },
+  "Paper Crane": {
+    "NAME": "Paper Krane",
+    "FLAVOR": "An origami of a creature from a past age.",
+    "DESCRIPTIONS": [
+      "Enemies with #yWeak deal #b2 less damage rather than #b1."
+    ]
+  },
+  "Paper Frog": {
+    "NAME": "Paper Phrog",
+    "FLAVOR": "The paper continually folds and unfolds itself into the shape of a small creature.",
+    "DESCRIPTIONS": [
+      "Enemies with #yVulnerable take #b2 more damage rather than #b1."
+    ]
+  },
+  "Pen Nib": {
+    "NAME": "Pen Nib",
+    "FLAVOR": "Holding the nib, you can see everyone ever slain by a previous owner of the pen. A violent history.",
+    "DESCRIPTIONS": [
+      "Every #b5th #yAttack you play deals double damage."
+    ]
+  },
+  "Pocketwatch": {
+    "NAME": "Pocketwatch",
+    "FLAVOR": "The hands seem stuck on the 1 o'clock position.",
+    "DESCRIPTIONS": [
+      "Whenever you play #b1 or less cards during your turn, draw #b1 additional card at the start of your next turn."
+    ]
+  },
+  "Runic Pyramid": {
+    "NAME": "Runic Pyramid",
+    "FLAVOR": "The runes are indecipherable.",
+    "DESCRIPTIONS": [
+      "At the end of your turn, discard your hand and draw #b1 more cards than discarded.",
+      ""
+    ]
+  },
+  "Singing Bowl": {
+    "NAME": "Singing Bowl",
+    "FLAVOR": "This well-used artifact rings out with a beautiful melody when struck.",
+    "DESCRIPTIONS": [
+      "When adding cards into your deck, you may raise your Max HP by #b1 instead."
+    ]
+  },
+  "Snecko Eye": {
+    "NAME": "Snecko Eye",
+    "FLAVOR": "An eye of a fallen snecko. Much larger than you imagined.",
+    "DESCRIPTIONS": [
+      "At the start of your turn, draw #b1 additional cards. Start each combat #yConfused."
+    ]
+  },
+  "TwistedFunnel": {
+    "NAME": "Twisted Funnel",
+    "FLAVOR": "\"I wouldn't drink out of it.\"",
+    "DESCRIPTIONS": [
+      "At the start of each combat, apply #b1 #yPoison to ALL enemies."
+    ]
+  },
+  "WristBlade": {
+    "NAME": "Wrist Blade",
+    "FLAVOR": "Handy for assassinations.",
+    "DESCRIPTIONS": [
+      "#yAttacks that cost #b0 deal #b1 additional damage."
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+package tinyspire.patches.cards.red;
+
+import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
+import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
+import com.megacrit.cardcrawl.cards.red.Rampage;
+import com.megacrit.cardcrawl.cards.red.Strike_Red;
+
+public class RampagePatch {
+
+    @SpirePatch(clz = Rampage.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {})
+    public static class Constructor {
+        @SpirePostfixPatch
+        public static void Postfix(Rampage __instance) {
+            __instance.baseDamage = 2;
+            __instance.magicNumber = 1;
+            __instance.baseMagicNumber = 1;
+        }
+    }
+
+
+    @SpirePatch(clz = Rampage.class, method = "upgrade", paramtypez = {})
+    public static class Upgrade {
+        @SpirePostfixPatch
+        public static void Postfix(Rampage __instance) {
+            __instance.baseDamage = 2;
+            __instance.magicNumber = 2;
+            __instance.baseMagicNumber = 2;
+        }
+    }
+}

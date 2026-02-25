@@ -1,3 +1,6 @@
 # Project exclude paths
 /target/
 /.idea/
+
+# Decompiler binary (keep reference/sts-decompiled/ unignored so it can be committed for AI reference)
+/reference/tools/

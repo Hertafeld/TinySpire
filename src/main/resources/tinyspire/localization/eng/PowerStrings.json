@@ -1,0 +1,42 @@
+{
+  "${modID}:PowerID": {
+    "NAME": "Ultimate Power",
+    "DESCRIPTIONS": [
+      "You are Very Cool and Strong."
+    ]
+  },
+  "Vulnerable": {
+    "NAME": "Vulnerable",
+    "DESCRIPTIONS": [
+      "Receive #b",
+      " more damage from #yAttacks for #b",
+      " turn.",
+      " turns."
+    ]
+  },
+  "Weakened": {
+    "NAME": "Weakened",
+    "DESCRIPTIONS": [
+      "#yAttacks deal #b",
+      " less damage for #b",
+      " turn.",
+      " turns."
+    ]
+  },
+  "Talented": {
+    "NAME": "Talented",
+    "DESCRIPTIONS": [
+      "Re-play your active powers next combat. Cannot be gained from a re-played power.",
+      "Re-play your active powers for the next #b",
+      " combats. Cannot be gained from a re-played power."
+    ]
+  },
+  "Frail": {
+    "NAME": "Frail",
+    "DESCRIPTIONS": [
+      "Gain #b1 less #yBlock from cards for #b",
+      " turn.",
+      " turns."
+    ]
+  }
+}
