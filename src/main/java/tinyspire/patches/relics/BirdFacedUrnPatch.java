@@ -18,12 +18,14 @@ public class BirdFacedUrnPatch {
         }
     }
 
-    @SpirePatch(clz = BirdFacedUrn.class, method = "onUseCard", paramtypez = {})
+    @SpirePatch(clz = BirdFacedUrn.class, method = "onUseCard", paramtypez = {AbstractCard.class, UseCardAction.class})
     public static class OnUseCard {
-        public static void Replace(BirdFacedUrn __instance) {
-            __instance.flash();
-            AbstractDungeon.actionManager.addToBottom(new RelicAboveCreatureAction(AbstractDungeon.player, __instance));
-            AbstractDungeon.actionManager.addToBottom(new GainBlockAction(AbstractDungeon.player, AbstractDungeon.player, 1));
+        public static void Replace(BirdFacedUrn __instance, AbstractCard card, UseCardAction action) {
+            if (card.type == AbstractCard.CardType.POWER) {
+                __instance.flash();
+                AbstractDungeon.actionManager.addToBottom(new RelicAboveCreatureAction(AbstractDungeon.player, __instance));
+                AbstractDungeon.actionManager.addToBottom(new HealAction(AbstractDungeon.player, AbstractDungeon.player, 1));
+            }
         }
     }
 }

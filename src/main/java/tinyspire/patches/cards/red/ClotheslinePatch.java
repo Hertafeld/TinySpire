@@ -22,6 +22,7 @@ public class ClotheslinePatch {
         public static void Postfix(Clothesline __instance) {
             __instance.magicNumber = 3;
             __instance.baseDamage = 2;
+            __instance.upgradedMagicNumber = false;
         }
     }
 }

@@ -28,8 +28,8 @@ public class ClashPatch {
         @SpirePostfixPatch
         public static void Postfix(Clash __instance, CardStrings ___cardStrings) {
             __instance.rawDescription = ___cardStrings.UPGRADE_DESCRIPTION;
-            __instance.initializeDescription();
             __instance.baseDamage = 3;
+            __instance.initializeDescription();
         }
     }
 

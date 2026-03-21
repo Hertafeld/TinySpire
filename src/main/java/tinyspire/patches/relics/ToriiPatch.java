@@ -17,7 +17,7 @@ public class ToriiPatch {
         }
     }
 
-    @SpirePatch(clz = Torii.class, method = "onAttacked", paramtypez = {DamageInfo.class, float.class})
+    @SpirePatch(clz = Torii.class, method = "onAttacked", paramtypez = {DamageInfo.class, int.class})
     public static class OnAttacked {
         public static int Replace(Torii __instance, DamageInfo info, int damageAmount) {
             if (info.owner != null && info.type != DamageInfo.DamageType.HP_LOSS && info.type != DamageInfo.DamageType.THORNS && damageAmount > 1 && damageAmount <= 3) {

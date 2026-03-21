@@ -47,7 +47,7 @@ public class PowerThroughPatch {
         public static void Replace(PowerThrough __instance, AbstractPlayer p, AbstractMonster m) {
             AbstractCard wound = new Wound();
             AbstractDungeon.actionManager.addToBottom(new MakeNonTempCardInHandAction(wound));
-            p.masterDeck.addToTop(wound.makeSameInstanceOf());
+            //p.masterDeck.addToTop(wound.makeSameInstanceOf());
             AbstractDungeon.actionManager.addToBottom(new GainBlockAction(p, p, __instance.block));
         }
     }

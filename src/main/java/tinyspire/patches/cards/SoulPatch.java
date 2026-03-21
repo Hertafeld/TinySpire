@@ -14,7 +14,11 @@ public class SoulPatch {
         @SpirePostfixPatch
         public static void Postfix(Soul __instance, AbstractCard card) {
             if (PersistentPiles.isInitialized()) {
-                PersistentPiles.saved_draw_pile.addToRandomSpot(card.makeSameInstanceOf());
+                if (card.isInnate) {
+                    PersistentPiles.saved_draw_pile.addToTop(card.makeSameInstanceOf());
+                } else {
+                    PersistentPiles.saved_draw_pile.addToRandomSpot(card.makeSameInstanceOf());
+                }
             }
         }
     }

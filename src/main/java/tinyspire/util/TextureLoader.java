@@ -133,4 +133,11 @@ public class TextureLoader {
         String textureString = powerPath("large/" + powerName + ".png");
         return getTextureNull(textureString);
     }
+
+    public static Texture getUiTexture(final String name)
+    {
+        String textureString = uiPath(name + ".png");
+        System.out.printf("Finding %s.\n", textureString);
+        return getTexture(textureString);
+    }
 }

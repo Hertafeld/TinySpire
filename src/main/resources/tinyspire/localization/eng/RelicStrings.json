@@ -117,9 +117,9 @@
   },
   "Pocketwatch": {
     "NAME": "Pocketwatch",
-    "FLAVOR": "The hands seem stuck on the 1 o'clock position.",
+    "FLAVOR": "The hands seem stuck on the 2 o'clock position.",
     "DESCRIPTIONS": [
-      "Whenever you play #b1 or less cards during your turn, draw #b1 additional card at the start of your next turn."
+      "Whenever you play #b2 or less cards during your turn, draw #b1 additional card at the start of your next turn."
     ]
   },
   "Runic Pyramid": {
@@ -142,6 +142,15 @@
     "FLAVOR": "An eye of a fallen snecko. Much larger than you imagined.",
     "DESCRIPTIONS": [
       "At the start of your turn, draw #b1 additional cards. Start each combat #yConfused."
+    ]
+  },
+  "Boot": {
+    "NAME": "The Boot",
+    "FLAVOR": "When wound up, the boot grows larger in size.",
+    "DESCRIPTIONS": [
+      "Whenever you would deal #b",
+      " or less unblocked attack damage, increase it to #b",
+      "."
     ]
   },
   "TwistedFunnel": {

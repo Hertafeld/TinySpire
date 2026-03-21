@@ -11,9 +11,6 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
-/**
- * Modifies the red (Ironclad) Defend card to grant 1 block (instead of 5/8) and draw 1 card on use.
- */
 public class ExhumePatch {
     @SpirePatch(clz = Exhume.class, method = "upgrade", paramtypez = {})
     public static class Upgrade {

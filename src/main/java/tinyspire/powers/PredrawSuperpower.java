@@ -16,20 +16,24 @@ import tinyspire.util.UsedPowers;
 public class PredrawSuperpower extends AbstractSuperPower {
 
     public PredrawSuperpower(int amount) {
-        super(amount);
-        type = SuperPowers.PREDRAW_ID;
+
+        super("Predraw", SuperPowers.PREDRAW_ID, amount);
+        description = "Draw an additional card at the start of next combat.";
     }
 
     @Override
     public void atStartOfCombat(AbstractPlayer p) {
         if (amount > 0) {
-            AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new DrawCardNextTurnPower(p, amount)));
+            AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new PredrawNowPower(p, amount)));
             reduce(amount);
         }
     }
 
     @Override
     public void atEndOfCombat(AbstractPlayer p) {
-
+        if (p.hasPower("Predraw")) {
+            SuperPowers.applySuperpower(new PredrawSuperpower(p.getPower("Predraw").amount));
+            System.out.printf("Applying %d predraw\n", amount);
+        }
     }
 }

@@ -35,13 +35,15 @@ public class SmilingMaskPatch {
     @SpirePatch(clz= ShopScreen.class, method = "purgeCard", paramtypez = {})
     public static class PurgeCard {
         @SpirePostfixPatch
-        public static void Postfix(ShopScreen __instance) {
+        public static void Postfix() {
             if (AbstractDungeon.player.hasRelic("Smiling Mask")) {
                 ShopScreen.actualPurgeCost = 5;
                 AbstractDungeon.player.getRelic("Smiling Mask").stopPulse();
             }
         }
     }
+
+
     @SpirePatch(clz= ShopScreen.class, method = "applyDiscount", paramtypez = {float.class, boolean.class})
     public static class ApplyDiscount {
         @SpirePostfixPatch

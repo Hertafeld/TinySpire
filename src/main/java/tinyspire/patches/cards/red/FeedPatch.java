@@ -13,6 +13,7 @@ public class FeedPatch {
         public static void Postfix(Feed __instance) {
             __instance.baseDamage = 2;
             __instance.magicNumber = 1;
+            __instance.baseMagicNumber = 1;
         }
     }
 
@@ -23,8 +24,9 @@ public class FeedPatch {
         public static void Postfix(Feed __instance) {
             __instance.baseDamage = 2;
             __instance.magicNumber = 2;
-            __instance.isMagicNumberModified = true;
-            __instance.isDamageModified = false;
+            __instance.baseMagicNumber = 2;
+            __instance.upgradedMagicNumber = true;
+            __instance.upgradedDamage = false;
         }
     }
 }

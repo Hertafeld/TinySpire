@@ -32,7 +32,7 @@ public class RupturePatch {
             __instance.initializeDescription();
             __instance.baseMagicNumber = 1;
             __instance.magicNumber = 1;
-            __instance.isMagicNumberModified = false;
+            __instance.upgradedMagicNumber = false;
         }
     }
 

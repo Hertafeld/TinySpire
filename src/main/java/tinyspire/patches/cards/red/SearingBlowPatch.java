@@ -7,8 +7,10 @@ import com.evacipated.cardcrawl.modthespire.lib.SpireReturn;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.red.SearingBlow;
 import com.megacrit.cardcrawl.cards.red.Strike_Red;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import tinyspire.util.PersistentPiles;
 
 import java.lang.reflect.Method;
 
@@ -18,6 +20,14 @@ public class SearingBlowPatch {
     public static class Constructor {
         @SpirePostfixPatch
         public static void Postfix(SearingBlow __instance) {
+            __instance.baseDamage = 2;
+        }
+    }
+
+    @SpirePatch(clz = SearingBlow.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {int.class})
+    public static class ConstructorUpgrades {
+        @SpirePostfixPatch
+        public static void Postfix(SearingBlow __instance, int upgrades) {
             __instance.baseDamage = 2;
         }
     }
@@ -37,6 +47,11 @@ public class SearingBlowPatch {
                 initializeTitle.invoke(__instance);
             } catch (Exception e) {
                 throw new RuntimeException("SearingBlow: initializeTitle failed", e);
+            }
+            // If this is a master pile upgrade, also find the one in Persistent Piles.
+            // (Normally handled by AbstractCard's upgradeTitle but SB is weird).
+            if (AbstractDungeon.player != null && AbstractDungeon.player.masterDeck != null && PersistentPiles.isInitialized() && AbstractDungeon.player.masterDeck.group.contains(__instance)) {
+                PersistentPiles.upgradeByUuid(__instance.uuid);
             }
             return SpireReturn.Return();
         }

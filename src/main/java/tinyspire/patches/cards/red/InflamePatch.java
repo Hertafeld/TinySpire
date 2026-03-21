@@ -33,7 +33,7 @@ public class InflamePatch {
             __instance.initializeDescription();
             __instance.magicNumber = 1;
             __instance.baseMagicNumber = 1;
-            __instance.isMagicNumberModified = false;
+            __instance.upgradedMagicNumber = false;
         }
     }
 

@@ -31,12 +31,42 @@
       " combats. Cannot be gained from a re-played power."
     ]
   },
+  "Predraw": {
+    "NAME": "Predraw",
+    "DESCRIPTIONS": [
+      "Draw an additional card at the start of next combat.",
+      "Draw an additional #b",
+      " card at the start of next combat."
+    ]
+  },
+  "PredrawNow": {
+    "NAME": "Predraw",
+    "DESCRIPTIONS": [
+      "Draw an additional card at the start of this combat.",
+      "Draw an additional #b",
+      " card at the start of this combat."
+    ]
+  },
   "Frail": {
     "NAME": "Frail",
     "DESCRIPTIONS": [
       "Gain #b1 less #yBlock from cards for #b",
       " turn.",
       " turns."
+    ]
+  },
+  "Hex": {
+    "NAME": "Hex",
+    "DESCRIPTIONS": [
+      "The first time you play a #ynon-Attack card each turn, shuffle #b",
+      " #yDazed into your draw pile."
+    ]
+  },
+  "Curiosity": {
+    "NAME": "Curiosity",
+    "DESCRIPTIONS": [
+      "The first time you play a #yPower card each turn, gains #b",
+      " #yStrength."
     ]
   }
 }

@@ -7,6 +7,8 @@ import com.megacrit.cardcrawl.cards.CardGroup;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.helpers.GameDictionary;
+import com.megacrit.cardcrawl.shop.ShopScreen;
+import tinyspire.patches.ui.DeckViewPatches;
 import tinyspire.util.*;
 import tinyspire.util.PersistentPiles;
 import com.badlogic.gdx.Files;
@@ -35,7 +37,9 @@ public class BasicMod implements
         EditKeywordsSubscriber,
         AddAudioSubscriber,
         PostInitializeSubscriber,
-        PostCreateStartingDeckSubscriber {
+        PostCreateStartingDeckSubscriber,
+        StartActSubscriber
+    {
     public static ModInfo info;
     public static String modID; //Edit your pom.xml to change this
     static { loadModInfo(); }
@@ -69,6 +73,12 @@ public class BasicMod implements
         //If you want to set up a config panel, that will be done here.
         //You can find information about this on the BaseMod wiki page "Mod Config and Panel".
         BaseMod.registerModBadge(badgeTexture, info.Name, GeneralUtils.arrToString(info.Authors), info.Description, null);
+
+        DeckViewPatches.exhaustTexture = TextureLoader.getHiDefPowerTexture("ExhaustIcon");
+        DeckViewPatches.handTextureRed = TextureLoader.getHiDefPowerTexture("HandIconRed");
+        DeckViewPatches.handTextureGreen = TextureLoader.getHiDefPowerTexture("HandIconGreen");
+        DeckViewPatches.handTextureBlue = TextureLoader.getHiDefPowerTexture("HandIconBlue");
+        DeckViewPatches.handTexturePurple = TextureLoader.getHiDefPowerTexture("HandIconPurple");
     }
 
     /*----------Localization----------*/
@@ -127,6 +137,14 @@ public class BasicMod implements
     {
         GameDictionary.keywords.put("impermanent", "Impermanent cards are lost at the end of combat.");
         GameDictionary.keywords.put("innate", "Innate powers are returned to the top of your deck instead of shuffled in.");
+        GameDictionary.keywords.put("weak", "Weakened creatures deal #b1 less damage with Attacks.");
+        GameDictionary.keywords.put("weaken", "Weakened creatures deal #b1 less damage with Attacks.");
+        GameDictionary.keywords.put("weakened", "Weakened creatures deal #b1 less damage with Attacks.");
+        GameDictionary.keywords.put("weakens", "Weakened creatures deal #b1 less damage with Attacks.");
+        GameDictionary.keywords.put("frail", "While Frail, gain #b1 less #yBlock from cards.");
+        GameDictionary.keywords.put("vulnerable", "Vulnerable creatures take #b1 more damage from Attacks.");
+        GameDictionary.keywords.put("talent", "Re-play your active powers next combat. Cannot be gained from a re-played power.");
+        GameDictionary.keywords.put("talented", "Re-play your active powers next combat. Cannot be gained from a re-played power.");
     }
 
     private void registerKeyword(KeywordInfo info) {
@@ -201,7 +219,9 @@ public class BasicMod implements
     public static String relicPath(String file) {
         return resourcesFolder + "/images/relics/" + file;
     }
-
+    public static String uiPath(String file) {
+        return resourcesFolder + "/images/ui/" + file;
+    }
     /**
      * Checks the expected resources path based on the package name.
      */
@@ -266,5 +286,32 @@ public class BasicMod implements
         }
         AbstractDungeon.player.masterHandSize = 1;
         SuperPowers.initializeSuperpowers();
+        ShopScreen.resetPurgeCost();
     }
-}
+
+    public static Object getPrivateField(Object instance, String fieldName) {
+        try {
+            Field field = instance.getClass().getDeclaredField(fieldName);
+            field.setAccessible(true);
+            return field.get(instance);
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("getPrivateObject failed: %s of %s", fieldName, instance.getClass().getName()));
+        }
+    }
+
+        public static void setPrivateField(Object instance, String fieldName, Object value) {
+            try {
+                Field field = instance.getClass().getDeclaredField(fieldName);
+                field.setAccessible(true);
+                field.set(instance, value);
+            } catch (Exception e) {
+                throw new RuntimeException(String.format("getPrivateObject failed: %s of %s", fieldName, instance.getClass().getName()));
+            }
+        }
+
+
+        @Override
+        public void receiveStartAct() {
+            if (!AbstractDungeon.id.equals("Exordium")) PersistentPiles.ResetFloor();
+        }
+    }

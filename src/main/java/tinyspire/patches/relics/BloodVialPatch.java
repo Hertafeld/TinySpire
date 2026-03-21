@@ -1,6 +1,7 @@
 package tinyspire.patches.relics;
 
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
+import com.megacrit.cardcrawl.actions.common.HealAction;
 import com.megacrit.cardcrawl.actions.common.RelicAboveCreatureAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
@@ -9,15 +10,14 @@ import com.megacrit.cardcrawl.relics.BloodVial;
 
 public class BloodVialPatch {
 
-    @SpirePatch(clz = BloodVial.class, method = "onVictory", paramtypez = {})
-    public static class OnVictory {
+    @SpirePatch(clz = BloodVial.class, method = "atBattleStart", paramtypez = {})
+    public static class AtBattleStart {
         public static void Replace(BloodVial __instance) {
             __instance.flash();
             AbstractPlayer p = AbstractDungeon.player;
             AbstractDungeon.actionManager.addToTop(new RelicAboveCreatureAction(p, __instance));
-            if (p.currentHealth > 0) {
-                p.heal(1);
-            }
+            AbstractDungeon.actionManager.addToTop(new HealAction(AbstractDungeon.player, AbstractDungeon.player, 1, 0.0F));
+
         }
     }
 

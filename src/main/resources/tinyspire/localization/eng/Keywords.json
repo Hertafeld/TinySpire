@@ -47,11 +47,30 @@
     "COLOR": "fc83da"
   },
   {
-    "PROPER_NAME": "Impermanentt",
+    "PROPER_NAME": "Vulnerable",
     "NAMES": [
-      "impermanentt"
+      "vulnerable"
     ],
-    "DESCRIPTION": "Using the COLOR field, this keyword is colored pink instead of the normal keyword color.",
+    "DESCRIPTION": "Vulnerable creatures take #b1 more damage from Attacks.",
+    "COLOR": "fc83da"
+  },
+  {
+    "PROPER_NAME": "Weak",
+    "NAMES": [
+      "weak",
+      "weaken",
+      "weakened",
+      "weakens"
+    ],
+    "DESCRIPTION": "Weakened creatures deal #b1 less damage with Attacks.",
+    "COLOR": "fc83da"
+  },
+  {
+    "PROPER_NAME": "Frail",
+    "NAMES": [
+      "frail"
+    ],
+    "DESCRIPTION": "While Frail, gain #b1 less #yBlock from cards.",
     "COLOR": "fc83da"
   }
 ]

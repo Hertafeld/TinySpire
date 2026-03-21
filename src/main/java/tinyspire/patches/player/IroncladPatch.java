@@ -1,9 +1,13 @@
 package tinyspire.patches.player;
 
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
+import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
 import com.megacrit.cardcrawl.characters.Ironclad;
+import com.megacrit.cardcrawl.core.AbstractCreature;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.screens.CharSelectInfo;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 
 public class IroncladPatch {
@@ -35,4 +39,19 @@ public class IroncladPatch {
             return 2;
         }
     }
+
+    @SpirePatch(clz = Ironclad.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {String.class})
+    public static class Constructor {
+        @SpirePostfixPatch
+        public static void Postfix(Ironclad __instance, String name) {
+            try {
+                Method loadAnimation = AbstractCreature.class.getDeclaredMethod("loadAnimation", String.class, String.class, float.class);
+                loadAnimation.setAccessible(true);
+                loadAnimation.invoke(__instance, "images/characters/ironclad/idle/skeleton.atlas", "images/characters/ironclad/idle/skeleton.json", 2.0F);
+            } catch (Exception e) {
+                throw new RuntimeException("IroncladPatch: loadAnimation failed", e);
+            }
+        }
+    }
+
 }

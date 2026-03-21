@@ -18,9 +18,9 @@ public class SsserpentHeadPatch {
         }
     }
 
-    @SpirePatch(clz = SsserpentHead.class, method = "justEnteredRoom", paramtypez = {AbstractRoom.class})
-    public static class JustEnteredRoom {
-        public static void Replace(MealTicket __instance, AbstractRoom room) {
+    @SpirePatch(clz = SsserpentHead.class, method = "onEnterRoom", paramtypez = {AbstractRoom.class})
+    public static class OnEnterRoom {
+        public static void Replace(SsserpentHead __instance, AbstractRoom room) {
             if (room instanceof EventRoom) {
                 __instance.flash();
                 AbstractDungeon.player.gainGold(8);

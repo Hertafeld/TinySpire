@@ -30,12 +30,13 @@ public class FlameBarrierPatch {
         @SpirePostfixPatch
         public static void Postfix(FlameBarrier __instance, CardStrings ___cardStrings) {
             __instance.rawDescription = ___cardStrings.UPGRADE_DESCRIPTION;
-            __instance.initializeDescription();
             __instance.magicNumber = 1;
             __instance.baseMagicNumber = 1;
             __instance.baseBlock = 2;
-            __instance.isMagicNumberModified = false;
-            __instance.isBlockModified = false;
+            __instance.upgradedMagicNumber = false;
+            __instance.upgradedBlock = false;
+            __instance.initializeDescription();
+
         }
     }
 

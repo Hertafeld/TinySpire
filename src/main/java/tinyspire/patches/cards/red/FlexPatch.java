@@ -11,6 +11,8 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
+import static tinyspire.patches.cards.AbstractCardPatch.UpgradeBaseCost;
+
 public class FlexPatch {
 
     @SpirePatch(clz = Flex.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {})
@@ -19,6 +21,8 @@ public class FlexPatch {
         public static void Postfix(Flex __instance) {
             __instance.magicNumber = 1;
             __instance.baseMagicNumber = 1;
+            __instance.cost = 1;
+            __instance.costForTurn = 1;
         }
     }
 
@@ -27,13 +31,14 @@ public class FlexPatch {
     public static class Upgrade {
         @SpirePostfixPatch
         public static void Postfix(Flex __instance, CardStrings ___cardStrings) {
-            __instance.rawDescription = ___cardStrings.UPGRADE_DESCRIPTION;
-            __instance.initializeDescription();
             __instance.magicNumber = 1;
-            __instance.isMagicNumberModified = false;
+            __instance.baseMagicNumber = 1;
+            __instance.upgradedMagicNumber = false;
+            UpgradeBaseCost(__instance, 0);
         }
     }
 
+    // This was too much. Two is an easy infinite.
     @SpirePatch(
             clz = Flex.class,
             method = "use",
@@ -43,7 +48,7 @@ public class FlexPatch {
         @SpirePrefixPatch
         public static void Prefix(Flex __instance, AbstractPlayer p, AbstractMonster m) {
             if (__instance.upgraded) {
-                AbstractDungeon.actionManager.addToBottom(new DrawCardAction(p, 1));
+                //AbstractDungeon.actionManager.addToBottom(new DrawCardAction(p, 1));
             }
         }
     }

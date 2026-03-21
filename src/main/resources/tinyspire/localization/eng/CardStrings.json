@@ -19,6 +19,21 @@
     "DESCRIPTION": "Gain !B! Block. Draw 1 card.",
     "UPGRADE_DESCRIPTION": "Gain !B! Block. Draw 1 card."
   },
+  "Defend_G": {
+    "NAME": "Defend",
+    "DESCRIPTION": "Gain !B! Block. Draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. Draw 1 card."
+  },
+  "Defend_B": {
+    "NAME": "Defend",
+    "DESCRIPTION": "Gain !B! Block. Draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. Draw 1 card."
+  },
+  "Defend_P": {
+    "NAME": "Defend",
+    "DESCRIPTION": "Gain !B! Block. Draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. Draw 1 card."
+  },
   "Bloodletting": {
     "NAME": "Bloodletting",
     "DESCRIPTION": "Lose 1 HP. NL Gain [R]. NL Draw !M! card.",
@@ -69,7 +84,8 @@
   },
   "Hemokinesis": {
     "NAME": "Hemokinesis",
-    "DESCRIPTION": "Lose !M! HP. NL Deal !D! damage. NL Draw 1 card."
+    "DESCRIPTION": "Lose !M! HP. NL Deal !D! damage.",
+    "UPGRADE_DESCRIPTION": "Lose !M! HP. NL Deal !D! damage. NL Draw 1 card."
   },
   "Impervious": {
     "NAME": "Impervious",
@@ -111,7 +127,7 @@
   },
   "Seeing Red": {
     "NAME": "Seeing Red",
-    "DESCRIPTION": "Gain [R] [R]. NL Draw 1 card. Exhaust."
+    "DESCRIPTION": "Gain [R] [R]. NL Draw 1 card. NL Exhaust."
   },
   "Sentinel": {
     "NAME": "Sentinel",
@@ -136,5 +152,55 @@
     "NAME": "Warcry",
     "DESCRIPTION": "Draw !M! card. NL Gain 1 Talented. NL Exhaust.",
     "UPGRADE_DESCRIPTION": "Draw !M! cards. NL Gain 1 Talented. NL Exhaust."
+  },
+  "Finesse": {
+    "NAME": "Finesse",
+    "DESCRIPTION": "If you have Block, gain !B! Block. NL Draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. NL Draw 1 card."
+  },
+  "Flash of Steel": {
+    "NAME": "Flash of Steel",
+    "DESCRIPTION": "Deal !D! damage to a random enemy. NL Draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Draw 1 card."
+  },
+  "Mind Blast": {
+    "NAME": "Mind Blast",
+    "DESCRIPTION": "Deal damage equal to the number of cards in your hand.",
+    "UPGRADE_DESCRIPTION": "",
+    "EXTENDED_DESCRIPTION": [
+      " NL (Deals !D! damage.)"
+    ]
+  },
+  "Whirlwind": {
+    "NAME": "Whirlwind",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies X times.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage to ALL enemies X+1 times."
+  },
+  "Neutralize": {
+    "NAME": "Neutralize",
+    "DESCRIPTION": "Draw 1 card. NL Apply !M! Weak."
+  },
+  "Dagger Throw": {
+    "NAME": "Dagger Throw",
+    "DESCRIPTION": "Deal !D! damage. NL Draw !M! cards. NL Discard 1 card. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Draw !M! cards. NL Discard 2 cards. NL Exhaust."
+  },
+  "Dodge and Roll": {
+    "NAME": "Dodge and Roll",
+    "DESCRIPTION": "Gain !B! Block. NL Next turn, gain !M! Block."
+  },
+  "Poisoned Stab": {
+    "NAME": "Poisoned Stab",
+    "DESCRIPTION": "Deal !D! damage. NL If the enemy has no Poison, apply !M! Poison.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Apply !M! Poison."
+  },
+  "Bouncing Flask": {
+    "NAME": "Bouncing Flask",
+    "DESCRIPTION": "Apply 1 Poison to a random enemy !M! times."
+  },
+  "Caltrops": {
+    "NAME": "Caltrops",
+    "DESCRIPTION": "Whenever you are attacked, deal !M! damage back.",
+    "UPGRADE_DESCRIPTION": "Whenever you are attacked, deal !M! damage back. Gain 1 Talent."
   }
 }

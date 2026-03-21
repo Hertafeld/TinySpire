@@ -16,8 +16,9 @@ public class TalentedSuperpower extends AbstractSuperPower{
     public static boolean canGainTalent = true;
 
     public TalentedSuperpower(int amount) {
-        super(amount);
-        type = SuperPowers.TALENTED_ID;
+
+        super("Talented", SuperPowers.TALENTED_ID, amount);
+        description = "Play your active powers at the start of next combat.";
     }
 
     @Override
@@ -33,6 +34,7 @@ public class TalentedSuperpower extends AbstractSuperPower{
             }
             AbstractDungeon.actionManager.addToBottom(new WaitAction(1.0f));
             AbstractDungeon.actionManager.addToBottom(new ReducePowerAction(p, p, "Talented", 1));
+            AbstractDungeon.actionManager.update();
         } else {
             // We shouldn't have saved powers unless we lost our talent. Shuffle em back.
             for (AbstractCard usedPower : UsedPowers.used_powers.group) {

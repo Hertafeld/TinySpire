@@ -20,7 +20,7 @@ public class MeatOnTheBonePatch {
 
     @SpirePatch(clz = MeatOnTheBone.class, method = "onTrigger", paramtypez = {})
     public static class OnTrigger {
-        public static void Replace(MeatOnTheBone __instance, AbstractRoom room) {
+        public static void Replace(MeatOnTheBone __instance) {
             AbstractPlayer p = AbstractDungeon.player;
             if ((float)p.currentHealth <= (float)p.maxHealth / 2.0F && p.currentHealth > 0) {
                 __instance.flash();

@@ -5,6 +5,8 @@ import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
 import com.megacrit.cardcrawl.cards.red.Entrench;
 import com.megacrit.cardcrawl.cards.red.Strike_Red;
 
+import static tinyspire.patches.cards.AbstractCardPatch.UpgradeBaseCost;
+
 public class EntrenchPatch {
 
     @SpirePatch(clz = Entrench.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {})
@@ -21,7 +23,7 @@ public class EntrenchPatch {
     public static class Upgrade {
         @SpirePostfixPatch
         public static void Postfix(Entrench __instance) {
-            __instance.updateCost(0);
+            UpgradeBaseCost(__instance, 0);
         }
     }
 }

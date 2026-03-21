@@ -18,8 +18,8 @@ public class AkabekoPatch {
     }
 
 
-        @SpirePatch(clz = Akabeko.class, method = "onShuffle", paramtypez = {})
-        public static class OnShuffle {
+        @SpirePatch(clz = Akabeko.class, method = "atBattleStart", paramtypez = {})
+        public static class AtBattleStart {
             public static void Replace(Akabeko __instance) {
                 __instance.flash();
                 AbstractDungeon.actionManager.addToBottom(new RelicAboveCreatureAction(AbstractDungeon.player, __instance));

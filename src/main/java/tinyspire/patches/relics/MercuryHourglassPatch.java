@@ -17,10 +17,10 @@ import com.megacrit.cardcrawl.relics.MutagenicStrength;
 import com.megacrit.cardcrawl.relics.Vajra;
 
 public class MercuryHourglassPatch {
-    @SpirePatch(clz = MercuryHourglass.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {String.class, String.class, AbstractRelic.RelicTier.class, AbstractRelic.LandingSound.class})
+    @SpirePatch(clz = MercuryHourglass.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {})
     public static class Constructor {
         @SpirePostfixPatch
-        public static void postFix(MercuryHourglass __instance, String setId, String imgName, AbstractRelic.RelicTier tier, AbstractRelic.LandingSound sfx) {
+        public static void postFix(MercuryHourglass __instance) {
             __instance.tier = AbstractRelic.RelicTier.RARE;
         }
     }

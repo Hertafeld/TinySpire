@@ -17,5 +17,151 @@
       "[Leave]",
       "Select card to remove. (You can also stick extra text like this in here.)"
     ]
+  },
+  "Bonfire Elementals": {
+    "NAME": "Bonfire Spirits",
+    "DESCRIPTIONS": [
+      "You happen upon a group of what looks like #ppurple #pfire #pspirits ~dancing~ around a large bonfire. NL ",
+      "The spirits toss small bones and fragments into the fire, which ~brilliantly~ ~erupts~ each time. NL As you approach, the spirits all turn to you, expectantly...",
+      "You toss an offering into the bonfire. NL NL ",
+      "However, the spirits aren't happy that you offered a #pCurse... The card fizzles a meek black smoke. You receive a... #p~something~ in return.",
+      "Nothing happens... NL The spirits seem to be ignoring you now. Disappointing...",
+      "The flames grow slightly brighter. NL The spirits continue dancing. You feel slightly warmer from their presence.. NL You #gheal #b1 HP.",
+      "The flames erupt, growing significantly stronger! NL The spirits dance around you excitedly, filling you with a ~sense~ ~of~ ~warmth.~ NL You are #ghealed to full HP.",
+      "The flames @burst,@ nearly knocking you off your feet, as the fire @doubles@ in strength. NL The spirits dance around you excitedly before ~merging~ ~into~ ~your~ ~form,~ filling you with warmth and strength. NL Your Max HP increases by #b2 and you are #ghealed to full HP."
+    ],
+    "OPTIONS": [
+      "[Continue]",
+      "[Leave]",
+      "[Offer] Receive a reward based on the offer.",
+      "Select a Card to Offer."
+    ]
+  },
+  "Cursed Tome": {
+  "NAME": "Cursed Tome",
+  "DESCRIPTIONS": [
+    "In an abandoned temple, you find a giant book, open, riddled with #p@cryptic@ #p@writings.@ NL NL As you try to interpret the elaborate script, it begins to #b~shift~ and #b~morph~ into writing you are familiar with.",
+    "Odd. The book seems to be about an #yAncient named #yNeow. NL NL This piques your interest, but you have a general feeling of #p~malaise.~",
+    "The Ancient of Resurrection, #yNeow, was exiled to the bottom of the Spire. NL NL You feel compelled to read more, but your body begins to #r~ache.~",
+    "Seeking vengeance, #yNeow blesses outsiders, using them for her own purposes. NL NL You are starting to feel very #r~weak~ #r~and~ #r~tired...~",
+    "Those resurrected by #yNeow remember only fragments of their past selves, cursed to fight for eternity. NL NL As you near the final page, your #r@old@ #r@wounds@ #r@begin@ #r@to@ #r@reopen!@",
+    "Upon finishing the tome, you decide to take it with you. With proof in hand, will you retain your memories?",
+    "You exit, feeling a #p~dark~ #p~energy~ #p~emanating~ from the book on the pedestal.",
+    "With incredible strain and willpower, you resist the trance of the tome and @SLAM@ it shut. NL You turn and exit the temple, feeling #b~drained...~"
+  ],
+  "OPTIONS": [
+    "[Read]",
+    "[Continue] #rLose #r1 #rHP.",
+    "[Continue] #rLose #r1 #rHP.",
+    "[Continue] #rLose #r1 #rHP.",
+    "[Stop] #rStep #raway.",
+    "[Take] #gObtain #gthe #gBook.",
+    " #rHP.",
+    "[Leave]"
+  ]
+},
+  "Golden Shrine": {
+    "NAME": "Golden Shrine",
+    "DESCRIPTIONS": [
+      "Before you lies an elaborate shrine to an ancient spirit. ",
+      "As your hand touches the shrine, #ygold rains from the ceiling ~showering~ ~you~ ~in~ ~riches.~ ",
+      "Each time you strike the shrine, #ygold pours forth again and again! NL NL As you pocket the riches, something #rweighs #rheavily #ron #ryou.",
+      "You ignore the shrine."
+    ],
+    "OPTIONS": [
+      "[Pray] #gGain #g",
+      " #gGold.",
+      "[Desecrate] #gGain #g35 #gGold. #rBecome #rCursed #r- #rRegret.",
+      "[Leave]"
+    ]
+  },
+  "The Cleric": {
+    "NAME": "The Cleric",
+    "DESCRIPTIONS": [
+      "A strange blue humanoid with a golden helm(?) approaches you with a huge smile. NL @\"Hello@ @friend!@ I am #bCleric! Are you interested in my services?!\" the creature shouts, loudly.",
+      "A warm golden light envelops your body and dissipates. NL The creature grins. \"Cleric best healer. @Have@ @a@ @good@ @day!\"@",
+      "A cold blue flame envelops your body and dissipates. NL The creature grins. \"Cleric talented. @Have@ @a@ @good@ @day!\"@",
+      "You don't trust this #b\"Cleric\", so you leave."
+    ],
+    "OPTIONS": [
+      "[Heal] #y4 #yGold: #gHeal #g",
+      "[Locked] Requires: ",
+      " Gold.",
+      "[Purify] #y",
+      " #yGold: #gRemove #ga #gcard #gfrom #gyour #gdeck.",
+      "[Locked] Requires: 6 Gold.",
+      "[Leave]",
+      "Select a Card to Remove.",
+      " #gHP."
+    ]
+  },
+  "The Moai Head": {
+    "NAME": "The Moai Head",
+    "DESCRIPTIONS": [
+      "You stumble across something that feels *very* out of place. Before you, an enormous stony head emerges from a large wall segment that does not shift and change like the rest of this area. NL The head's mouth is wide open, and it reveals large intimidating teeth stained red with blood. The surface of the statue is riddled with pictographs that seem to indicate people throwing themselves into the mouth of this head and being devoured. Why would anyone do that?",
+      "At first when you step up into the mouth of the statue, nothing happens. As you start to feel more than a little foolish, the huge molars slam down from above, crushing you whole. NL @Darkness.@ NL Sometime later from within the dark, you see a sliver of light, and hear what you now realize is the sound of stony teeth slowly rising upwards. NL NL NL You leave confused.",
+      "You jump back a little as the gigantic molars smash down on the idol, smashing it into dust. As the teeth start to rise up again, #ygold pours forth in a torrent from the opening, flooding you with riches.",
+      "You leave, wondering what could have been."
+    ],
+    "OPTIONS": [
+      "[Jump Inside] #gHeal #gto #gfull #gHP. #rLose #r",
+      " #rMax #rHP.",
+      "[Offer: Golden Idol] #gGain #g42 #gGold. #rLose #rGolden #rIdol.",
+      "[Locked] Requires: Golden Idol.",
+      "[Leave]"
+    ]
+  },
+  "Tomb of Lord Red Mask": {
+    "NAME": "Tomb of Lord Red Mask",
+    "DESCRIPTIONS": [
+      "A highly ornamented tomb can be seen on the other side of a floating path. Upon reaching the tomb, you notice a slot for #ygold coins with a scratched out inscription above it.",
+      "You don the mask and the tomb starts to ~flake~ ~away...~ a secret passage! NL NL The passage is lined with countless stolen goods and mounds of #ygold!",
+      "An opening appears in the tomb and out slides a small red mask with a note attached. \"Take from others as I have taken from you!\""
+    ],
+    "OPTIONS": [
+      "[Don the Red Mask] #gGain #g28 #gGold.",
+      "[Locked] Requires: Red Mask.",
+      "[Offer: ",
+      " Gold] #rLose #rall #rGold. #gObtain #ga #gRelic.",
+      "[Leave]"
+    ]
+  },
+  "MindBloom": {
+    "NAME": "Mind Bloom",
+    "DESCRIPTIONS": [
+      "While walking and traversing through the chaos of the Spire, your thoughts suddenly begin to feel very... #p~real...~ NL NL Imaginings of #rmonsters and #yriches begin to manifest themselves into reality. NL The sensation is quickly fleeting. What do you do?",
+      "Can it really be this easy?",
+      "Everything makes sense now. NL The lack of memories, the ascent, the #yAncient #yOne. NL NL This is the way it always was. NL This is the way it always will be. NL All will be forgotten again soon..."
+    ],
+    "OPTIONS": [
+      "[I am War] #rFight #ra #rBoss #rfrom #rAct #r1. #gObtain #ga #gRare #gRelic.",
+      "[I am Rich] #gGain #g125 #gGold. #rCursed #r- #r2 #rNormality.",
+      "[I am Healthy] #gHeal #gto #gfull #gHP. #rCursed #r- #rDoubt.",
+      "[I am Awake] #gUpgrade #gall #gCards. #rYou #rcan #rno #rlonger #rheal.",
+      "[Leave]"
+    ]
+  },
+  "WeMeetAgain": {
+    "NAME": "We Meet Again!",
+    "DESCRIPTIONS": [
+      "\"We meet again!\" NL A cheery disheveled fellow approaches you gleefully. You do not know this man. NL NL \"It's me, #yRanwid! Have any goods for me today? The usual? A fella like me can't make it alone, you know?\" NL You eye him suspiciously and consider your options...",
+      "\"Exquisite! Was feeling parched.\" NL #b~Glup~ #b~glup~ #b~glup~ NL NL He downs the potion in one go and lets out a satisfied @burp.@",
+      "\"Magnificent! This will be quite handy if I run into those #rmask #rwearing #rhoodlums again.\"",
+      "\"Exemplary! I shall study this further in my chambers.\"",
+      "\" @Aaaaagghh!!@ What a jerk you are sometimes!\" NL He runs away.",
+      "  NL NL He rummages around his various pockets... NL \"Here, look what I've got for you today! Take it take it!\""
+    ],
+    "OPTIONS": [
+      "[Give Potion] #rLose ",
+      "[Locked] Requires: Potion.",
+      "[Give Gold] #rLose #r",
+      "[Locked] Requires: At least 6 Gold.",
+      "[Give Card] #rLose ",
+      "[Locked] Requires: Card.",
+      ". #gObtain #ga #gRelic.",
+      "[Attack]",
+      "[Leave]",
+      " #rGold"
+    ]
   }
 }

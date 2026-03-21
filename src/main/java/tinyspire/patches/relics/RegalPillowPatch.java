@@ -22,21 +22,20 @@ public class RegalPillowPatch {
 
     @SpirePatch(clz= RestOption.class, method=SpirePatch.CONSTRUCTOR, paramtypez = {boolean.class})
     public static class RestConstructor {
-        @SpireInsertPatch(rloc = 14, localvars = {"healAmt"})
-        public SpireReturn<Void> Insert(RestOption __instance, boolean active, int healAmt, @ByRef String[] ___description) {
-            ___description[0] = RestOption.TEXT[1] + healAmt + ")" + LocalizedStrings.PERIOD;
+        @SpirePostfixPatch
+        public static void Postfix(RestOption __instance, boolean active, @ByRef String[] ___description) {
+            int healAmt = (int)((float)AbstractDungeon.player.maxHealth * 0.3F);
             if (AbstractDungeon.player.hasRelic("Regal Pillow")) {
-                ___description[0] = ___description[0] + "\n+3" + RestOption.TEXT[2] + AbstractDungeon.player.getRelic("Regal Pillow").name + LocalizedStrings.PERIOD;
+                ___description[0] = RestOption.TEXT[3] + healAmt + ")" + LocalizedStrings.PERIOD + "\n+3" + RestOption.TEXT[2] + AbstractDungeon.player.getRelic("Regal Pillow").name + LocalizedStrings.PERIOD;
             }
             __instance.updateUsability(active);
-            return SpireReturn.Return();
         }
     }
 
     @SpirePatch(clz= CampfireSleepEffect.class, method=SpirePatch.CONSTRUCTOR, paramtypez = {})
     public static class SleepEffectConstructor {
         @SpirePostfixPatch
-        public void Insert(CampfireSleepEffect __instance, @ByRef int[] ___healAmount) {
+        public static void Insert(CampfireSleepEffect __instance, @ByRef int[] ___healAmount) {
             if (AbstractDungeon.player.hasRelic("Regal Pillow")) {
                 ___healAmount[0] -= 15;
                 ___healAmount[0] += 3;

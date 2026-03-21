@@ -30,7 +30,7 @@ public class HemokinesisPatch {
             __instance.initializeDescription();
 
             __instance.baseDamage = 3;
-            __instance.isDamageModified = false;
+            __instance.upgradedDamage = false;
         }
     }
 

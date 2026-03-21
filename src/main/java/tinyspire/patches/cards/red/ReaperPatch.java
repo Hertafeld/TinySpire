@@ -5,6 +5,8 @@ import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
 import com.megacrit.cardcrawl.cards.red.Reaper;
 import com.megacrit.cardcrawl.cards.red.Strike_Red;
 
+import static tinyspire.patches.cards.AbstractCardPatch.UpgradeBaseCost;
+
 public class ReaperPatch {
 
     @SpirePatch(clz = Reaper.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {})
@@ -23,7 +25,7 @@ public class ReaperPatch {
         public static void Postfix(Reaper __instance) {
             __instance.baseDamage = 1;
             __instance.upgradedDamage = false;
-            __instance.updateCost(2);
+            UpgradeBaseCost(__instance, 2);
         }
     }
 }

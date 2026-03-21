@@ -12,7 +12,11 @@ import com.megacrit.cardcrawl.relics.Abacus;
 import com.megacrit.cardcrawl.relics.CentennialPuzzle;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
+import java.lang.reflect.Field;
+
 public class CentennialPuzzlePatch {
+
+    public static boolean used;
 
     @SpirePatch(clz = CentennialPuzzle.class, method = "getUpdatedDescription", paramtypez = {})
     public static class GetUpdatedDescription {
@@ -21,10 +25,10 @@ public class CentennialPuzzlePatch {
         }
     }
 
-
-    @SpirePatch(clz = CentennialPuzzle.class, method = "wasHPLost", paramtypez = {Integer.class})
+    @SpirePatch(clz = CentennialPuzzle.class, method = "wasHPLost", paramtypez = {int.class})
     public static class WasHPLost {
-        public static void Replace(CentennialPuzzle __instance, int damageAmount, @ByRef boolean[] ___usedThisCombat, @ByRef boolean[] ___pulse) {
+        @SpirePrefixPatch
+        public static SpireReturn<Void> Replace(CentennialPuzzle __instance, int damageAmount, @ByRef boolean[] ___usedThisCombat, @ByRef boolean[] ___pulse) {
             if (damageAmount > 0 && AbstractDungeon.getCurrRoom().phase == AbstractRoom.RoomPhase.COMBAT && !___usedThisCombat[0]) {
                 __instance.flash();
                 ___pulse[0] = false;
@@ -33,6 +37,7 @@ public class CentennialPuzzlePatch {
                 ___usedThisCombat[0] = true;
                 __instance.grayscale = true;
             }
+            return SpireReturn.Return();
         }
     }
 }

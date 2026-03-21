@@ -29,10 +29,10 @@ public class DemonFormPatch {
         @SpirePostfixPatch
         public static void Postfix(DemonForm __instance, CardStrings ___cardStrings) {
             __instance.rawDescription = ___cardStrings.UPGRADE_DESCRIPTION;
-            __instance.initializeDescription();
             __instance.magicNumber = 1;
             __instance.baseMagicNumber = 1;
-            __instance.isMagicNumberModified = false;
+            __instance.upgradedMagicNumber = false;
+            __instance.initializeDescription();
         }
     }
 

@@ -19,6 +19,7 @@ public class BloodlettingPatch {
     public static class Constructor {
         @SpirePostfixPatch
         public static void Postfix(Bloodletting __instance) {
+            __instance.baseMagicNumber = 1;
             __instance.magicNumber = 1;
         }
     }
@@ -27,7 +28,10 @@ public class BloodlettingPatch {
     public static class Upgrade {
         @SpirePostfixPatch
         public static void Postfix(Bloodletting __instance) {
+
             __instance.magicNumber = 2;
+            __instance.baseMagicNumber = 2;
+            __instance.upgradedMagicNumber = true;
         }
     }
 

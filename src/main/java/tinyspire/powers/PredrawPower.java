@@ -1,10 +1,11 @@
 package tinyspire.powers;
 
 import com.megacrit.cardcrawl.core.AbstractCreature;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 
 public class PredrawPower extends BasePower{
     public PredrawPower(AbstractCreature owner, int amount) {
-        super("Talented", PowerType.BUFF, true, owner, amount);
+        super("Predraw", PowerType.BUFF, true, owner, amount);
     }
 
     public void updateDescription() {

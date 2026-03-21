@@ -9,6 +9,7 @@ import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndAddToDiscardEffect;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndAddToHandEffect;
+import tinyspire.util.ImpermanentCardModifier;
 
 public class MakeNonTempCardInHandAction extends AbstractGameAction {
 
@@ -29,11 +30,25 @@ public class MakeNonTempCardInHandAction extends AbstractGameAction {
     }
 
     private void addToHand() {
-            AbstractDungeon.effectList.add(new ShowCardAndAddToHandEffect(this.makeNewCard()));
+        boolean isImpermanent = ImpermanentCardModifier.isImpermanent(c);
+        AbstractCard card = this.makeNewCard();
+        AbstractDungeon.effectList.add(new ShowCardAndAddToHandEffect(card));
+        if (isImpermanent) {
+            ImpermanentCardModifier.makeImpermanent(card);
+        } else {
+            ImpermanentCardModifier.makeNotImpermanent(card);
+        }
     }
 
     private void addToDiscard() {
+        boolean isImpermanent = ImpermanentCardModifier.isImpermanent(c);
+        AbstractCard card = this.makeNewCard();
         AbstractDungeon.effectList.add(new ShowCardAndAddToDiscardEffect(this.makeNewCard(), (float)Settings.WIDTH / 2.0F + AbstractCard.IMG_WIDTH, (float)Settings.HEIGHT / 2.0F));
+        if (isImpermanent) {
+            ImpermanentCardModifier.makeImpermanent(card);
+        } else {
+            ImpermanentCardModifier.makeNotImpermanent(card);
+        }
     }
 
     private AbstractCard makeNewCard() {

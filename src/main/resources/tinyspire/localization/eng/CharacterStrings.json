@@ -9,5 +9,13 @@
       " NL Text displayed when smacking the heart. The next one is used for the Vampires event. Usually you just change the last bit.",
       "Navigating an unlit street, you come across several hooded figures in the midst of some dark ritual. As you approach, they turn to you in eerie unison. The tallest among them bares fanged teeth and extends a long, pale hand towards you. NL ~\"Join~ ~us~ ~basic~ ~one,~ ~and~ ~feel~ ~the~ ~warmth~ ~of~ ~the~ ~Spire.\"~"
     ]
+  },
+  "Ironclad": {
+    "NAMES": [
+      "The Ironclad"
+    ],
+    "TEXT": [
+      "The remaining soldier of the Ironclads. NL Sold his soul to harness demonic energies. NL Very small."
+    ]
   }
 }

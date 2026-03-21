@@ -3,7 +3,6 @@ package tinyspire.patches.relics;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
-import com.megacrit.cardcrawl.relics.Strawberry;
 import com.megacrit.cardcrawl.relics.WristBlade;
 
 public class WristBladePatch {

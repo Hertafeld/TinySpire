@@ -11,6 +11,7 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.helpers.CardLibrary;
 import com.megacrit.cardcrawl.saveAndContinue.SaveFile;
+import tinyspire.effects.ShowCardAndAddToDrawPileCosmeticEffect;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,6 +42,8 @@ public final class PersistentPiles {
         saved_hand = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
         saved_exhaust_pile = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
         saved_powers = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
+
+
     }
 
     public static void storePiles(AbstractPlayer p) {
@@ -50,14 +53,18 @@ public final class PersistentPiles {
         PersistentPiles.storePile(saved_draw_pile, p.drawPile, "Draw");
         PersistentPiles.storePile(saved_hand, p.hand, "Hand");
         PersistentPiles.storePile(saved_discard, p.discardPile, "Discard");
-        PersistentPiles.storePile(saved_exhaust_pile, p.exhaustPile, "Exaust");
 
+        // Clear out statuses from exhaust.
+        // DESIGN QUESTION: Should we?
+        p.exhaustPile.group.removeIf(c -> c.type == AbstractCard.CardType.STATUS);
+
+        PersistentPiles.storePile(saved_exhaust_pile, p.exhaustPile, "Exhaust");
         PersistentPiles.storePile(saved_powers, UsedPowers.used_powers, "Powers");
 
         isStored = true;
     }
 
-    public static void storePile(CardGroup to, CardGroup from, String debug) {
+    public static void storePile(CardGroup to, CardGroup from, String pile) {
         to.clear();
         HashMap<UUID, AbstractCard> master_map = new HashMap<>();
         for (AbstractCard c : AbstractDungeon.player.masterDeck.group) {
@@ -65,7 +72,7 @@ public final class PersistentPiles {
         }
 
         for (AbstractCard c : from.group) {
-            if (ImpermanentCardModifier.isImpermenant(c)) {
+            if (ImpermanentCardModifier.isImpermanent(c)) {
                 continue; // Ditch impermanent cards
             } else if (master_map.containsKey(c.uuid)) { // Normal cards and old statuses are cleaned and kept.
                 to.addToTop(master_map.get(c.uuid).makeSameInstanceOf()); // Add a cleaned copy
@@ -82,48 +89,24 @@ public final class PersistentPiles {
                 throw new RuntimeException();
             }
         }
-        System.out.printf("Stored '%s':\n", debug);
-        for (AbstractCard c : to.group) {
-            System.out.printf("%s:%s\n", c.name, c.uuid);
-        }
     }
 
     public static void loadPiles(AbstractPlayer p) {
         p.drawPile.clear();
         p.drawPile.group.addAll(saved_draw_pile.group);
-        System.out.println("Loaded draw:");
-        for (AbstractCard c : p.drawPile.group) {
-            System.out.printf("%s:%s\n", c.name, c.uuid);
-        }
 
         p.hand.clear();
         p.hand.group.addAll(saved_hand.group);
-        System.out.println("Loaded hand:");
-        for (AbstractCard c : p.hand.group) {
-            System.out.printf("%s:%s\n", c.name, c.uuid);
-        }
+
 
         p.discardPile.clear();
         p.discardPile.group.addAll(saved_discard.group);
-        System.out.println("Loaded discard:");
-        for (AbstractCard c : p.discardPile.group) {
-            System.out.printf("%s:%s\n", c.name, c.uuid);
-        }
 
         p.exhaustPile.clear();
         p.exhaustPile.group.addAll(saved_exhaust_pile.group);
-        System.out.println("Loaded exhaust:");
-        for (AbstractCard c : p.exhaustPile.group) {
-            System.out.printf("%s:%s\n", c.name, c.uuid);
-        }
-
 
         UsedPowers.reset();
         UsedPowers.used_powers.group.addAll(saved_powers.group);
-        System.out.println("Loaded powers:");
-        for (AbstractCard c : UsedPowers.used_powers.group) {
-            System.out.printf("%s:%s\n", c.name, c.uuid);
-        }
 
         isStored = false;
     }
@@ -155,10 +138,13 @@ public final class PersistentPiles {
     private static void addCardToUuidFixer(String key, int index) {
         if (master_mapping.containsKey(key)) {
             master_mapping.get(key).add(index);
+            System.out.printf("Adding %s to existing master entry\n", key);
         } else {
             ArrayList<Integer> new_list = new ArrayList<>();
             new_list.add(index);
             master_mapping.put(key, new_list);
+            System.out.printf("Making master entry %s\n", key);
+
         }
     }
 
@@ -184,6 +170,7 @@ public final class PersistentPiles {
         while (list.get(list.size()-1) != null) {
             CardSave s = list.get(list.size()-1);
             AbstractCard c = CardLibrary.getCopy(s.id, s.upgrades, s.misc);
+            System.out.printf("Processing a %s_%d for the Powers pile.\n", s.id, s.upgrades);
             saved_powers.addToBottom(c);
             pile_mapping.put(master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).get(0), c);
             master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).remove(0);
@@ -194,6 +181,7 @@ public final class PersistentPiles {
         while (list.get(list.size()-1) != null) {
             CardSave s = list.get(list.size()-1);
             AbstractCard c = CardLibrary.getCopy(s.id, s.upgrades, s.misc);
+            System.out.printf("Processing a %s_%d for the Exhaust pile.\n", s.id, s.upgrades);
             saved_exhaust_pile.addToBottom(c);
             pile_mapping.put(master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).get(0), c);
             master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).remove(0);
@@ -204,9 +192,11 @@ public final class PersistentPiles {
         while (list.get(list.size()-1) != null) {
             CardSave s = list.get(list.size()-1);
             AbstractCard c = CardLibrary.getCopy(s.id, s.upgrades, s.misc);
+            System.out.printf("Processing a %s_%d for the Hand pile.\n", s.id, s.upgrades);
             saved_hand.addToBottom(c);
-            pile_mapping.put(master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).get(0), c);
-            master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).remove(0);
+            String key =  makeKey(s.id, s.upgrades, s.misc);
+            pile_mapping.put(master_mapping.get(key).get(0), c);
+            master_mapping.get(key).remove(0);
             list.remove(list.size()-1);
         }
         list.remove(list.size()-1);
@@ -214,6 +204,7 @@ public final class PersistentPiles {
         while (list.get(list.size()-1) != null) {
             CardSave s = list.get(list.size()-1);
             AbstractCard c = CardLibrary.getCopy(s.id, s.upgrades, s.misc);
+            System.out.printf("Processing a %s_%d for the Discard pile.\n", s.id, s.upgrades);
             saved_discard.addToBottom(c);
             pile_mapping.put(master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).get(0), c);
             master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).remove(0);
@@ -224,12 +215,66 @@ public final class PersistentPiles {
         while (list.get(list.size()-1) != null) {
             CardSave s = list.get(list.size()-1);
             AbstractCard c = CardLibrary.getCopy(s.id, s.upgrades, s.misc);
+            System.out.printf("Processing a %s_%d for the Draw pile.\n", s.id, s.upgrades);
             saved_draw_pile.addToBottom(c);
             pile_mapping.put(master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).get(0), c);
             master_mapping.get(makeKey(s.id, s.upgrades, s.misc)).remove(0);
             list.remove(list.size()-1);
         }
         list.remove(list.size()-1);
+    }
+
+    public static void removeByUuid(AbstractCard card) {
+        saved_hand.group.removeIf(c -> c.uuid.equals(card.uuid));
+        saved_discard.group.removeIf(c -> c.uuid.equals(card.uuid));
+        saved_draw_pile.group.removeIf(c -> c.uuid.equals(card.uuid));
+        saved_powers.group.removeIf(c -> c.uuid.equals(card.uuid));
+        saved_exhaust_pile.group.removeIf(c -> c.uuid.equals(card.uuid));
+    }
+
+    public static boolean upgradeByUuid(UUID uuid) {
+        AbstractCard upgraded = getFirstByUuid(uuid);
+        if (upgraded != null){
+            upgraded.upgrade();
+            return true;
+        } else {
+            for (AbstractCard m : AbstractDungeon.player.masterDeck.group) {
+                if (m.uuid.equals(uuid)) {
+                    System.out.printf("Upgraded %s:%s from master deck, couldn't find it in piles!\n", m.name, m.uuid);
+                }
+                System.out.printf("Upgraded %s from master deck, couldn't find it in master deck???\n", uuid);
+            }
+            return false;
+        }
+    }
+
+    public static AbstractCard getFirstByUuid(UUID uuid) {
+        for (AbstractCard c : saved_hand.group) {
+            if (c.uuid.equals(uuid)) {
+                return c;
+            }
+        }
+        for (AbstractCard c : saved_draw_pile.group) {
+            if (c.uuid.equals(uuid)) {
+                return c;
+            }
+        }
+        for (AbstractCard c : saved_discard.group) {
+            if (c.uuid.equals(uuid)) {
+                return c;
+            }
+        }
+        for (AbstractCard c : saved_powers.group) {
+            if (c.uuid.equals(uuid)) {
+                return c;
+            }
+        }
+        for (AbstractCard c : saved_exhaust_pile.group) {
+            if (c.uuid.equals(uuid)) {
+                return c;
+            }
+        }
+        return null;
     }
 
     @SpirePatch(clz = SaveFile.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {SaveFile.SaveType.class})
@@ -259,20 +304,63 @@ public final class PersistentPiles {
         @SpirePostfixPatch
         public static void PostFix(CardCrawlGame __instance, AbstractPlayer p) {
             int index = 0;
-            System.out.println("Master deck:");
-
             for (AbstractCard c : p.masterDeck.group) {
                 pile_mapping.get(index).uuid = c.uuid;
                 index++;
-                System.out.printf("%s: %s\n", c.name, c.uuid.toString());
-            }
-            System.out.println("Hand deck:");
-
-            for (AbstractCard c : PersistentPiles.saved_hand.group) {
-                System.out.printf("%s: %s\n", c.name, c.uuid.toString());
             }
         }
     }
+
+    // Exhausted statuses are removed from master deck.
+    // DESIGN QUESTION: Should we?
+    @SpirePatch(clz = CardGroup.class, method = "moveToExhaustPile", paramtypez = {AbstractCard.class})
+    public static class MoveToExhaust {
+        @SpirePostfixPatch
+        public static void PostFix(CardGroup __instance, AbstractCard card) {
+            if (card.type == AbstractCard.CardType.STATUS) {
+                AbstractDungeon.player.masterDeck.group.removeIf(c -> c.uuid.equals(card.uuid));
+            }
+        }
+    }
+
+    // Clear statuses, recover exhaust, shuffle into deck.
+    public static void ResetFloor() {
+        // Remove statuses
+        CardGroup statuses = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
+        for (AbstractCard c : AbstractDungeon.player.masterDeck.group) {
+            if (c.type == AbstractCard.CardType.STATUS) {
+                statuses.addToTop(c);
+            }
+        }
+        for (AbstractCard status : statuses.group) {
+            AbstractDungeon.player.masterDeck.removeCard(status);
+        }
+
+        // Add everything to temp pile
+        CardGroup temp = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
+        for (AbstractCard c : PersistentPiles.saved_hand.group) temp.addToRandomSpot(c);
+        for (AbstractCard c : PersistentPiles.saved_discard.group) temp.addToRandomSpot(c);
+        for (AbstractCard c : PersistentPiles.saved_exhaust_pile.group) temp.addToRandomSpot(c);
+        for (AbstractCard c : PersistentPiles.saved_draw_pile.group) temp.addToRandomSpot(c);
+
+        // Shuffle it into the deck (innate on top)
+        PersistentPiles.saved_draw_pile.clear();
+        for (AbstractCard c : temp.group) {
+            if (!c.isInnate) {
+                PersistentPiles.saved_draw_pile.addToRandomSpot(c);
+            }
+        }
+        for (AbstractCard c : temp.group) {
+            if (c.isInnate) {
+                PersistentPiles.saved_draw_pile.addToTop(c);
+            }
+        }
+        temp.clear();
+        PersistentPiles.saved_hand.clear();
+        PersistentPiles.saved_discard.clear();
+        PersistentPiles.saved_exhaust_pile.clear();
+    }
+
 }
 
 

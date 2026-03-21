@@ -17,7 +17,7 @@ public class CharonsAshesPatch {
 
     @SpirePatch(clz = CharonsAshes.class, method = "getUpdatedDescription", paramtypez = {})
     public static class GetUpdatedDescription {
-        public static String Replace(Abacus __instance) {
+        public static String Replace(CharonsAshes __instance) {
             return __instance.DESCRIPTIONS[0] + 1 + __instance.DESCRIPTIONS[1];
         }
     }

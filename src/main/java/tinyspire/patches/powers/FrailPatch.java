@@ -13,7 +13,7 @@ public class FrailPatch {
     @SpirePatch(clz = FrailPower.class, method = "modifyBlock", paramtypez = {float.class})
     public static class ModifyBlock {
         public static float Replace(FrailPower __instance, float blockAmount) {
-            return Math.max(blockAmount * -1, 0);
+            return Math.max(blockAmount-1, 0);
         }
     }
 }

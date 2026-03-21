@@ -11,7 +11,7 @@ public class StrawberryPatch {
     @SpirePatch(clz = Strawberry.class, method = "getUpdatedDescription", paramtypez = {})
     public static class GetUpdatedDescription {
         public static String Replace(Strawberry __instance) {
-            return __instance.DESCRIPTIONS[0] + 1 + LocalizedStrings.PERIOD;
+            return __instance.DESCRIPTIONS[0] + 1 + ".";
         }
     }
 

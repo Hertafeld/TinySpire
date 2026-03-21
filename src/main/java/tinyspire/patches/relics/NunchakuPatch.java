@@ -2,6 +2,8 @@ package tinyspire.patches.relics;
 
 import com.evacipated.cardcrawl.modthespire.lib.ByRef;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
+import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
+import com.evacipated.cardcrawl.modthespire.lib.SpireReturn;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.DamageAllEnemiesAction;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
@@ -28,7 +30,8 @@ public class NunchakuPatch {
 
     @SpirePatch(clz = Nunchaku.class, method = "onUseCard", paramtypez = {AbstractCard.class, UseCardAction.class})
     public static class OnUseCard {
-        public static void Replace(Nunchaku __instance, AbstractCard card, UseCardAction action, @ByRef boolean[] ___pulse) {
+        @SpirePrefixPatch
+        public static SpireReturn<Void> Prefix(Nunchaku __instance, AbstractCard card, UseCardAction action, @ByRef boolean[] ___pulse) {
             if (card.type == AbstractCard.CardType.ATTACK) {
                 ++__instance.counter;
                 if (__instance.counter % 4 == 0) {
@@ -41,16 +44,19 @@ public class NunchakuPatch {
                     ___pulse[0] = true;
                 }
             }
+            return SpireReturn.Return();
         }
     }
 
     @SpirePatch(clz = InkBottle.class, method = "atBattleStart", paramtypez = {})
     public static class AtBattleStart {
-        public static void Replace(InkBottle __instance, @ByRef boolean[] ___pulse) {
+        @SpirePrefixPatch
+        public static SpireReturn<Void> Replace(InkBottle __instance, @ByRef boolean[] ___pulse) {
             if (__instance.counter == 3) {
                 __instance.beginPulse();
                 ___pulse[0] = true;
             }
+            return SpireReturn.Return();
         }
     }
 }

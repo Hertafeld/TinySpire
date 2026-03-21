@@ -7,10 +7,10 @@ import com.megacrit.cardcrawl.relics.RedSkull;
 import com.megacrit.cardcrawl.relics.Vajra;
 
 public class VajraPatch {
-    @SpirePatch(clz = Vajra.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {String.class, String.class, AbstractRelic.RelicTier.class, AbstractRelic.LandingSound.class})
+    @SpirePatch(clz = Vajra.class, method = SpirePatch.CONSTRUCTOR, paramtypez = {})
     public static class Constructor {
         @SpirePostfixPatch
-        public static void postFix(Vajra __instance, String setId, String imgName, AbstractRelic.RelicTier tier, AbstractRelic.LandingSound sfx) {
+        public static void postFix(Vajra __instance) {
             __instance.tier = AbstractRelic.RelicTier.BOSS;
         }
     }
